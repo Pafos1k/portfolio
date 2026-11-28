@@ -42,7 +42,7 @@
  .project-card-stack,.project-visit { font-size:10px; }
 }
 @media(hover:none), (pointer:coarse) {
- .project-details-toggle { display:block; position:absolute; right:8px; bottom:-27px; padding:4px 8px; border:1px solid #d9bd78; border-radius:12px; background:rgba(255,244,238,.5); font:11px Inter,Arial,sans-serif; color:#000; }
+ .project-details-toggle { display:block; position:absolute; right:8px; top:8px; z-index:5; width:36px; height:36px; padding:0; border:1px solid #d9bd78; border-radius:50%; background:#16161de6; font:20px Inter,Arial,sans-serif; color:#fff; }
 }
 @media(max-width:480px) {
  .project-card-row { gap:38px 20px; }

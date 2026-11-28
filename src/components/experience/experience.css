@@ -169,3 +169,5 @@
 /* Render balloons outside section stacking contexts so dragged letters stay above content. */
 .career-balloon-overlay { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:2147483647; opacity:0; }
 .career-balloon-overlay[data-ready=true] { opacity:1; }
+
+.career-balloon-heading canvas.career-balloon-static { inset:0; width:100%; height:100%; }

@@ -82,7 +82,7 @@ export function ProjectPromo({ projects }: { projects: readonly PortfolioProject
               </div>
             </div>
           </a>
-          <button className="project-details-toggle" type="button" aria-label={`${flipped === project.slug ? 'Show preview for' : 'Show details for'} ${project.title}`} aria-pressed={flipped === project.slug} onClick={() => setFlipped(flipped === project.slug ? null : project.slug)}>{flipped === project.slug ? 'Preview' : 'Details'}</button>
+          <button className="project-details-toggle" type="button" aria-label={`${flipped === project.slug ? 'Show preview for' : 'Show details for'} ${project.title}`} aria-pressed={flipped === project.slug} onClick={() => setFlipped(flipped === project.slug ? null : project.slug)}><span aria-hidden="true">{flipped === project.slug ? '↶' : 'ⓘ'}</span></button>
         </article>
       </div>)}
     </div>

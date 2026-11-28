@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTMLHeadingElement) {
+export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTMLHeadingElement, staticScene = false) {
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -48,14 +48,15 @@ export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTM
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
   const resize=()=>{
     const bounds = heading.getBoundingClientRect();
-    const w = window.innerWidth, h = window.innerHeight;
+    const w = staticScene ? heading.clientWidth : window.innerWidth;
+    const h = staticScene ? heading.clientHeight : window.innerHeight;
     if (!bounds.width || !bounds.height) return;
     renderer.setSize(w,h,false);
     const originalAspect = bounds.width / bounds.height;
     const originalDistance = Math.max(3.8,(width+1)/(2*Math.tan(Math.PI/12)*originalAspect));
     const unitsPerPixel = 2*Math.tan(Math.PI/12)*originalDistance / bounds.height;
-    const centerX = bounds.left + bounds.width/2;
-    const centerY = bounds.top + bounds.height/2;
+    const centerX = staticScene ? w/2 : bounds.left + bounds.width/2;
+    const centerY = staticScene ? h/2 : bounds.top + bounds.height/2;
     camera.left = -centerX * unitsPerPixel;
     camera.right = (w-centerX) * unitsPerPixel;
     camera.top = centerY * unitsPerPixel;
@@ -76,7 +77,7 @@ export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTM
   const down=(e:PointerEvent)=>{if(!visible||document.hidden||reduced.matches||e.pointerType==='touch')return;const intersection=hit(e);dragged=letters.find(l=>l.mesh===intersection?.object);if(dragged){dragged.returnAt=Infinity;dragged.velocity.set(0,0,0);offset.copy(dragged.mesh.position).sub(point);canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';canvas.dataset.dragging='true';}};
   const move=(e:PointerEvent)=>{const intersection=hit(e);if(dragged){dragged.mesh.position.copy(point).add(offset);dragged.velocity.set(0,0,0);}else canvas.style.cursor=intersection&&!reduced.matches?'grab':'default';};
   const up=(e:PointerEvent)=>{if(dragged)dragged.returnAt=performance.now()+5000;dragged=undefined;canvas.dataset.dragging='false';canvas.style.cursor='grab';if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);};
-  window.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  if (!staticScene) { window.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up); }
   let visible=true,last=0;
   const tick=(time:number)=>{const dt=Math.min((time-last)/1000,.033);last=time;
     letters.forEach((l,i)=>{if(l===dragged||time<l.returnAt)return;const target=l.home.clone();if(!reduced.matches)target.y+=Math.sin(time*.0012+i*.6)*.045;
@@ -85,7 +86,7 @@ export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTM
       l.mesh.rotation.z=reduced.matches?0:Math.sin(time*.0007+i*1.8)*.055;
     });renderer.render(scene,camera);
   };
-  const sync=()=>{renderer.setAnimationLoop(visible&&!document.hidden&&!reduced.matches?tick:null);if(reduced.matches){letters.forEach(l=>{l.mesh.position.copy(l.home);l.mesh.rotation.set(0,0,0);});renderer.render(scene,camera);}};
+  const sync=()=>{renderer.setAnimationLoop(!staticScene&&visible&&!document.hidden&&!reduced.matches?tick:null);if(reduced.matches){letters.forEach(l=>{l.mesh.position.copy(l.home);l.mesh.rotation.set(0,0,0);});renderer.render(scene,camera);}};
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});observer.observe(heading);
   const size=new ResizeObserver(resize);size.observe(heading);resize();sync();
   // The canvas lives in body; update its material from the actual theme root.
@@ -100,7 +101,7 @@ export async function createBalloonScene(canvas: HTMLCanvasElement, heading: HTM
   if(themeRoot)paletteObserver.observe(themeRoot,{attributes:true,attributeFilter:['class']});
   updatePalette();
 
-  window.addEventListener('scroll',resize,{passive:true});
+  if (!staticScene) window.addEventListener('scroll',resize,{passive:true});
   window.addEventListener('resize',resize);
   document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
   return {dispose(){paletteObserver.disconnect();renderer.setAnimationLoop(null);window.removeEventListener('scroll',resize);window.removeEventListener('resize',resize);observer.disconnect();size.disconnect();document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);window.removeEventListener('pointerdown',down);window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);letters.forEach(l=>l.mesh.geometry.dispose());material.dispose();environment.dispose();renderer.dispose();}};

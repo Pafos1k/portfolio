@@ -63,7 +63,8 @@
 .contact-night-background { background-image:url('/assets/contact-twilight-valley.png'); }
 .contact-preserved-person {
  background-image:url('/assets/golden-hour-mountain-portrait.png');
- mask-image:url('/assets/contact-person-mask.png'); mask-mode:luminance;
+ -webkit-mask:url('/assets/contact-person-alpha.png') 36% top / cover no-repeat;
+ mask-image:url('/assets/contact-person-alpha.png'); mask-mode:alpha;
  mask-size:cover; mask-position:inherit; mask-repeat:no-repeat;
 }
 .theme-night .contact-night-background,
@@ -74,7 +75,7 @@
  .contact-night-background,.contact-preserved-person { transition:none; }
 }
 .contact-preserved-person { mask-position:36% top; }
-@media(max-width:900px) { .contact-preserved-person { mask-position:48% center; } }
+@media(max-width:900px) { .contact-preserved-person { -webkit-mask-position:48% center; mask-position:48% center; } }
 .theme-night .dash-socials img[src$='github-black.svg'] { filter:invert(1); }
 .theme-night #home .cinema-menu { color:#f5f3ee; background:rgba(20,30,47,.8); border-color:#bba678; }
 .theme-night #home .cinema-menu::before,
