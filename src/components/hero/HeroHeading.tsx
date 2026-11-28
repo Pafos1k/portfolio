@@ -29,7 +29,7 @@ function HeroNavigation({ night, onToggleNight }: { night: boolean; onToggleNigh
   return (
     <header className="cinema-nav">
       <a className="cinema-logo" href="#home" aria-label="Vlad home">
-        <img className="pastel-signature" src="/assets/vlad-clean-signature.png" alt="Vlad signature" />
+        <img className="pastel-signature" src="/assets/vlad-clean-signature.png" alt="Vlad Hoila signature" />
       </a>
       <button
         className="hero-theme-toggle"
@@ -85,7 +85,7 @@ export function HeroHeading() {
     <main className={`portfolio-with-projects${night ? " theme-night" : ""}`} onClick={navigateSection}>
           <div id="home" className={`cinematic-hero pastel-hero${night ? " is-night" : ""}`}>
             <div className="pastel-artwork">
-              <img className="hero-original-scene" src="/assets/pastel-artwork-clean.png" width={1672} height={941} alt="Vlad with a digital silhouette and technology filmstrip in the mountains" fetchPriority="high" />
+              <img className="hero-original-scene" src="/assets/pastel-artwork-clean.png" width={1672} height={941} alt="Vlad Hoila, software engineer and full stack developer, with a digital silhouette and technology ribbon in the mountains" fetchPriority="high" />
               <div className="hero-night-scene" aria-hidden="true">
                 <img src="/assets/hero-night-refined.png" width={1672} height={941} alt="" />
                 <img className="hero-original-portrait" src="/assets/pastel-artwork-clean.png" width={1672} height={941} alt="" />

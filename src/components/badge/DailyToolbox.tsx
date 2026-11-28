@@ -2,12 +2,12 @@ import { useState } from "react";
 
 const tools = [
   ["VS Code", "vscode", "Code"],
-  ["Codex", "codex", "Codex"],
+  ["React", "react", "React"],
   ["Notion", "notion", "Notes"],
   ["Spotify", "spotify", "Music"],
   ["Google Chrome", "chrome", "Browse"],
   ["GitHub", "github", "GitHub"],
-  ["Claude Code", "claude-code", "Claude Code"],
+  ["TypeScript", "typescript", "TypeScript"],
   ["More tools", "plus", "More"],
 ];
 export function DailyToolbox() {

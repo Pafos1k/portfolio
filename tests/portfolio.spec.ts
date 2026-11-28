@@ -7,7 +7,7 @@ for (const [width, height] of [[1536, 1024], [1440, 800], [390, 844]]) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
     await page.goto('/');
-    await expect(page).toHaveTitle('Vladislav | Full Stack Portfolio');
+    await expect(page).toHaveTitle('Vlad Hoila | Software Engineer & Full Stack Developer');
     await expect(page.locator('.cinema-copy h1')).toHaveText('Full StackDeveloper');
     await expect(page.locator('.pastel-artwork')).toHaveCount(1);
     await expect(page.locator('.cinema-nav nav a')).toHaveText(['HOME', 'ABOUT', 'PROJECTS', 'EXPERIENCE']);

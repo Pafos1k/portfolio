@@ -1,4 +1,4 @@
-# Vladislav portfolio
+# Vlad Hoila portfolio
 
 A homepage-only React + TypeScript + Vite portfolio.
 
@@ -12,11 +12,10 @@ A homepage-only React + TypeScript + Vite portfolio.
 
 ## Structure
 
-- `src/components/hero/HeroHeading.tsx`: homepage, navigation and scroll control.
-- `src/styles/homepage.css`: homepage styles and responsive behavior.
-- `public/assets`: the original artwork, signature, cloud transition, valley and Inter fonts.
-- `public`: custom VH favicon files.
+- `src/components`: homepage sections, navigation, project presentation, experience, and contact.
+- `src/styles`: shared homepage, responsive, mobile, and theme styles.
+- `public/assets`: artwork, project previews, icons, and fonts.
+- `public/robots.txt`, `public/sitemap.xml`: production crawl configuration for `https://vladhoila.com`.
+- `index.html`: initial-response metadata and structured data.
 
-The homepage is mounted directly at `/`. Old template URLs resolve to `/`; no legacy pages are bundled. About, Projects, Experience and their related CTAs retain their appearance but are inactive until real sections are added. Let's Connect opens `mailto:hoilavladislav@gmail.com`. Scroll to Explore moves to the existing cloud transition.
-
-Future sections can be added as React components beneath the hero. Enable their navigation links only when their targets exist. Keep the artwork and its sizing intact.
+The portfolio is mounted at `/`. Navigation links move between the homepage sections, and retired template paths resolve to the canonical homepage. Production metadata, social previews, and structured data use `https://vladhoila.com/`.
