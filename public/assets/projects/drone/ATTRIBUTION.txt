@@ -1,0 +1,17 @@
+Drone — vladkolokolnikov
+https://community.spline.design/file/1704e500-ca53-4f79-9258-41dcb28a83c3
+Licensed under CC BY 4.0, as listed on the public Spline Community page.
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptation: original public scene data with its original embedded black matcap
+texture and model assets; transparent background; scroll-wheel zoom disabled to
+preserve page scrolling. Original DRONE text replaced with responsive HTML
+EXPERIENCE in the scene's Quantum typeface. Original drone objects, transforms,
+materials, events, animation states and reference camera settings retained.
+Camera zoom scales proportionally with the viewport width.
+This is a locally packaged adaptation, not an editor-issued Spline export.
+Made with Spline; rendered with @splinetool/runtime.
+
+Portfolio refinements: gold color/specular layers over the original matcap;
+bounded heading-local pointer target replaces cursor tracking; orbit/pan/zoom
+and pointer-leave resets disabled so page scrolling cannot steer the drone.

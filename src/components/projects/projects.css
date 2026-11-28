@@ -1,0 +1,56 @@
+/* Section integration only. Original visual rules live in leporello-original.css. */
+.portfolio-with-projects { overflow: clip; }
+#projects.lp { z-index: 2; min-height: 100svh; }
+#projects.lp-scene-waiting { visibility: hidden; pointer-events: none; }
+#projects .lp-continue { margin-top: 24px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Reserve the original engine's measured scroll runway before it is initialized. */
+#projects:not(.lp-ready) .lp-strip { height: calc(var(--project-panels) * 80svh + 105svh); }
+@media (max-width: 699px) {
+  #projects:not(.lp-ready) .lp-strip { height: calc(var(--project-panels) * 85svh + 185svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #projects:not(.lp-ready) .lp-strip { height: auto; min-height: 100svh; }
+}
+
+/* Extend the existing cloud asset behind the complete book; the stage itself is transparent. */
+.projects-cloud-scene { position: relative; z-index: 4; isolation: isolate; overflow: clip; margin-top: 0; }
+/* One original cloud surface, held for both foreground scenes. No fixed
+   attachment, image duplication, or background updates on scroll. */
+.portfolio-cloud-scene { position: relative; z-index: 1; isolation: isolate; }
+.portfolio-cloud-paint { position: sticky; top: 0; height: 100vh; width: 100%; background: url("/assets/fullscreen-clouds.webp") center center / cover no-repeat; pointer-events: none; }
+.portfolio-cloud-content { position: relative; z-index: 1; margin-top: -100vh; padding-bottom: clamp(60px,10.5svh,120px); }
+.portfolio-cloud-paint::before { content: ""; position: absolute; top: -9vw; left: 0; width: 100%; aspect-ratio: 3; background: url("/assets/cloud-upper-join.png") center top / 100% auto no-repeat; }
+.portfolio-cloud-paint::after { content: ""; position: absolute; top: calc(100% - 9vw); left: 0; width: 100%; aspect-ratio: 3; background: url("/assets/cloud-sky-bridge-feathered.webp") center top / 100% auto no-repeat; mask-image: linear-gradient(to bottom, #000 30%, transparent 60%); }
+#projects .lp-stage { background: transparent; perspective: none; }
+#projects .lp-presentation { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 48%; opacity: 1; }
+#projects.lp-v .lp-presentation { perspective: 1500px; perspective-origin: 50% 50%; }
+#projects.lp-flat .lp-presentation { position: relative; perspective: none; opacity: 1; transform: none; }
+/* The ZIP presents its previews inside padded mockup artwork. Keep page geometry unchanged. */
+#projects .lp-plate { display: flex; align-items: center; justify-content: center; perspective: 1000px; }
+#projects .lp-desktop-frame { position: relative; width: 86%; border-radius: 5px; overflow: hidden; background: #fff; box-shadow: 0 14px 24px #0003, 0 2px 4px #0002; transform: rotateX(4deg) rotateY(-5deg); }
+#projects .lp-desktop-frame img { position: relative; inset: auto; height: auto; width: 100%; object-fit: contain; }
+#projects .lp-browser-bar { height: 13px; display: flex; align-items: center; gap: 3px; padding-left: 5px; background: #f1f2f4; }
+#projects .lp-browser-bar i { width: 3px; height: 3px; border-radius: 50%; background: #b8bbc2; }
+#projects .lp-phones { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; height: 100%; padding: 24px; }
+#projects .lp-phone { position: relative; flex: 0 1 auto; height: 100%; aspect-ratio: 390 / 844; padding: 4px; border-radius: 22px; background: #101113; border: 1px solid #858589; box-shadow: 0 9px 15px #0005, inset 0 0 0 1px #343638; overflow: hidden; }
+#projects .lp-phone img { position: relative; inset: auto; width: 100%; height: 100%; border-radius: 17px; object-fit: cover; }
+#projects .lp-phone-camera { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 28%; height: 8px; border-radius: 8px; background: #080809; }
+#projects.lp-v .lp-phones { gap: 18px; padding: 18px; }
+@media (prefers-reduced-motion: reduce) { .projects-cloud-scene { margin-top: 0; } }
+#projects .lp-preview-pending { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 16px; color: var(--ink-soft); }
+#projects .lp-dark .lp-preview-pending { color: var(--ink-rev-soft); }
+#projects .lp-meta { gap: 16px; }
+#projects .lp-meta > :last-child { text-align: right; }
+#collab.experience-screen { position: relative; z-index: 0; width: 100%; height: 100svh; display: grid; place-items: center; background-size: contain; background-position: center top; }
+.experience-screen h2 { position: relative; font-family: Inter, Arial, sans-serif; font-size: clamp(40px, 7vw, 96px); font-weight: 500; letter-spacing: -.04em; color: #17151a; }
+
+/* Reuse the Hero indicator rules; only anchor it within the book stage. */
+#projects .lp-furn { inset: 0; pointer-events: none; }
+#projects .lp-scroll-cue { font-family: Inter, Arial, sans-serif; font-weight: 400; bottom: 1.5%; pointer-events: none; transition: opacity .4s; }
+#projects .lp-scroll-cue .lp-hint { position: static; transform: none; color: inherit; }
+#projects .lp-scroll-cue .explore-arrow[hidden] { display: none; }
+
+/* Closing copy uses the original back-cover headline typography. */
+#projects .lp-closing-title { margin-top: auto; font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: .98; color: var(--ink-rev); }
+#projects.lp-v .lp-closing-title { font-size: 31px; }

@@ -1,0 +1,2 @@
+World dots: derived from Natural Earth 1:110m land polygons (public domain), https://www.naturalearthdata.com/.
+Campus photograph: “Gasson Hall in Boston College”, Amandajunyue, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gasson_Hall_in_Boston_College.jpg . Displayed in a circular CSS crop; original image unchanged. License: https://creativecommons.org/licenses/by-sa/4.0/.

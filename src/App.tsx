@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
 import { ErrorBoundary } from "./components/layout/ErrorBoundary";
-export function App({ page }: { page: ReactNode }) {
-  return <ErrorBoundary>{page}</ErrorBoundary>;
+import { HeroHeading } from "./components/hero/HeroHeading";
+
+export function App() {
+  return <ErrorBoundary><HeroHeading /></ErrorBoundary>;
 }

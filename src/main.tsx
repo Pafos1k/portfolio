@@ -1,18 +1,15 @@
 import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
 import { App } from "./App";
-import { createPortfolioPage } from "./compatibility/createPortfolioPage";
-import "./styles/exported.css";
+import "./styles/homepage.css";
+import "./styles/mobile.css";
+import "./styles/responsive.css";
+import "./styles/night-theme.css";
 
-async function start() {
-  const container = document.getElementById("main");
-  if (!container) throw new Error("Missing portfolio root");
-  const page = await createPortfolioPage(window.location.pathname);
-  createRoot(container).render(<App page={page} />);
-}
-void start().catch((error) => {
-  console.error("Portfolio startup failed", error);
-  const container = document.getElementById("main");
-  if (container)
-    container.textContent =
-      "The portfolio could not load. Please refresh the page.";
-});
+// The homepage is the only route; retired template URLs resolve to it.
+if (window.location.pathname !== "/") window.history.replaceState(null, "", "/");
+const container = document.getElementById("main");
+if (!container) throw new Error("Missing portfolio root");
+// Commit the page and pin spacers before native browser scroll restoration.
+// A deferred empty root has no scroll range when Chrome restores a reload.
+flushSync(() => createRoot(container).render(<App />));
