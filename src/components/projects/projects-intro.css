@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Drone Quantum'; src: url('/assets/projects/drone/quantum.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+.projects-intro {
+  position: relative; height: clamp(260px, 43vw, 620px); width: 100%;
+  overflow: clip; isolation: isolate;
+}
+.projects-intro h2 {
+  position: absolute; top: 50%; left: 3%; width: 94%; margin: 0;
+  transform: translateY(-50%); font-family: 'Drone Quantum', Arial, sans-serif;
+  font-size: 10.3vw; font-weight: 400; line-height: 1; letter-spacing: -.06em;
+  color: #000; text-align: center; white-space: nowrap; pointer-events: none;
+}
+.projects-intro-scene {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; touch-action: pan-y; opacity: 0; transition: opacity .25s;
+}
+.projects-intro[data-scene-state='ready'] .projects-intro-scene { opacity: 1; }
+.projects-intro-credit {
+  position: absolute; bottom: 8px; right: 4%; margin: 0;
+  font: 10px/1.4 Arial, sans-serif; color: #30262b;
+}
+.projects-intro-credit a { color: inherit; text-decoration: none; }
+.projects-intro-credit a:hover { text-decoration: underline; }
+.projects-intro-credit a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .projects-intro { height: 260px; }
+  .projects-intro-credit { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .projects-intro-scene { transition: none; } }

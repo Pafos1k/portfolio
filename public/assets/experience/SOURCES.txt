@@ -1,0 +1,5 @@
+StubHub: https://www.stubhub.com/favicon.ico
+TikTok: https://www.tiktok.com/favicon.ico
+Boston College: https://www.bc.edu/etc/designs/bc-web/favicon-apple-touch.ico
+NYU: https://www.nyu.edu/favicon.ico
+MechaEagles: existing Mechaeagles project public/Eagle1.png, used by its Header.jsx

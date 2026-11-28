@@ -1,0 +1,82 @@
+/* A single opaque sticky cloud surface; fades belong to the section edges.
+   The backing is a solid sky colour, never a second moving image. */
+.theme-night { background:#101a2a; color:#f5f3ee; color-scheme:dark; }
+.night-cloud-boundary { display:none; }
+.theme-night .portfolio-cloud-paint { visibility:hidden; }
+.theme-night .night-cloud-boundary {
+ display:block; position:absolute; inset:-180px 0; pointer-events:none;
+}
+.theme-night .night-cloud-pinned {
+ position:sticky; top:-180px; width:100%; height:calc(100vh + 360px);
+ background:url('/assets/night-cloud-continuation.png') center / cover no-repeat;
+}
+.theme-night #home::after,
+.theme-night .portfolio-cloud-paint::before,
+.theme-night .portfolio-cloud-paint::after,
+.theme-night .portfolio-cloud-scene::after { content:none; }
+.theme-night #home.is-night { background:transparent; }
+.theme-night #home .pastel-artwork {
+ mask-image:linear-gradient(#000 calc(100% - 180px),transparent);
+}
+.theme-night #collab.contact-finale {
+ background-image:none; background-color:transparent;
+ z-index:2;
+}
+.theme-night .contact-night-background {
+ background-image:url('/assets/contact-twilight-cloud-sky.png');
+ mask-image:linear-gradient(transparent,#000 180px);
+}
+@media(max-width:900px) {
+ .theme-night .night-cloud-pinned { height:calc(100lvh + 360px); }
+ .theme-night #home.is-night {
+  background:url('/assets/night-cloud-continuation.png') center / cover no-repeat;
+ }
+ .theme-night #home .pastel-artwork {
+  mask-image:linear-gradient(transparent,#000 14%,#000 75%,transparent);
+ }
+}
+.theme-night .interactive-badge-scene,
+.theme-night .interactive-badge-scene :is(div,span,p,h1,h2,h3,h4,h5,h6,a,button,time,strong,small,li,label) { color:#f5f3ee!important; }
+.theme-night .interactive-badge-scene :is(.dash-glass,.badge-card,.toolbox-icon,.dash-tech-icon) { background:rgba(24,32,46,.62); }
+.theme-night .interactive-badge-scene .badge-details { background:rgba(10,18,31,.18); }
+.theme-night .dash-player-dialog { background:#182234; color:#f5f3ee; }
+.theme-night .projects-intro h2,
+.theme-night .projects-intro-credit,
+.theme-night .project-featured-label,
+.theme-night .projects-featured-label,
+.theme-night .project-details-toggle { color:#f5f3ee; }
+/* Monochrome 3D objects change palette without restarting their scenes. */
+.theme-night .projects-intro-scene { filter:invert(1); }
+.theme-night .badge-qr img { filter:invert(1); }
+.theme-night .daily-toolbox h3::before,
+.theme-night .daily-toolbox h3::after { background:#fff; }
+.theme-night .dash-description { border-left-color:#fff; }
+.theme-night .career-balloon-heading canvas { filter:none; }
+.theme-night #experience,
+.theme-night #experience :is(h2,h3,p,span,button,.career-list,.career-list-heading,.computer-help) { color:#f5f3ee; }
+.theme-night #experience .career-list.has-active .career-row:not(.is-active) .career-row-button { color:#c6cbd4; }
+.contact-night-background,.contact-preserved-person {
+ position:absolute; inset:0; pointer-events:none; opacity:0;
+ background-size:inherit; background-position:inherit; background-repeat:no-repeat;
+ transition:opacity .45s ease;
+}
+.contact-night-background { background-image:url('/assets/contact-twilight-valley.png'); }
+.contact-preserved-person {
+ background-image:url('/assets/golden-hour-mountain-portrait.png');
+ mask-image:url('/assets/contact-person-mask.png'); mask-mode:luminance;
+ mask-size:cover; mask-position:inherit; mask-repeat:no-repeat;
+}
+.theme-night .contact-night-background,
+.theme-night .contact-preserved-person { opacity:1; }
+.theme-night #collab.contact-finale,
+.theme-night #collab.contact-finale h2 { color:#f5f3ee; }
+@media(prefers-reduced-motion:reduce) {
+ .contact-night-background,.contact-preserved-person { transition:none; }
+}
+.contact-preserved-person { mask-position:36% top; }
+@media(max-width:900px) { .contact-preserved-person { mask-position:48% center; } }
+.theme-night .dash-socials img[src$='github-black.svg'] { filter:invert(1); }
+.theme-night #home .cinema-menu { color:#f5f3ee; background:rgba(20,30,47,.8); border-color:#bba678; }
+.theme-night #home .cinema-menu::before,
+.theme-night #home .cinema-menu::after { background:#f5f3ee; }
+

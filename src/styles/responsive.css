@@ -1,0 +1,162 @@
+/* Intermediate layouts share the same proportions as the endpoint designs. */
+@media (min-width:601px) and (max-width:900px) {
+  #home .cinema-copy { text-align:center; margin:20px auto 24px!important; padding:0 24px; max-width:620px; }
+  #home .cinema-eyebrow, #home .cinema-actions { justify-content:center; }
+  #home .cinema-description { margin-inline:auto; }
+  #home .cinema-copy h1 { font-size:clamp(66px,9vw,72px); }
+  #about .dash-left { text-align:center; }
+  #about .dash-eyebrow, #about .dash-tech h3 { justify-content:center; }
+  #about .dash-description { text-align:center; }
+  #about .daily-toolbox, #about .dash-top-left, #about .dash-location, #about .dash-music { display:none!important; }
+  #about .interactive-badge-scene { padding-top:525px; }
+  #about .portfolio-dashboard { margin-top:0; }
+  #about .dash-right { width:min(100%,520px); margin-inline:auto; }
+  #about .dash-education { width:min(100%,520px); margin-inline:auto; }
+  #experience .career-body { display:flex; flex-direction:column; gap:12px; }
+  #experience .career-computer { width:min(56vw,400px); margin:0 auto; }
+  #experience .career-list { width:100%; max-width:700px; margin:auto; padding:12px; }
+  #experience .career-list .career-company { font-size:clamp(24px,3.2vw,29px); }
+  #experience .career-list .career-role, #experience .career-list .career-date { font-size:clamp(13px,1.8vw,16px); }
+  #experience .career-list .career-row-button { grid-template-columns:52px minmax(0,1fr) auto; gap:16px; }
+  #experience .career-list .career-logo { width:52px; height:52px; }
+}
+@media (min-width:601px) and (max-width:1100px) {
+  #projects.projects-showcase { height:auto; min-height:0; }
+  #projects .projects-intro { flex:none; height:clamp(200px,25vw,275px); }
+  #projects .project-promo { flex:none; padding:30px 6% 55px; }
+  #projects .project-card-row { width:100%; max-width:700px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 32px; }
+  #projects .project-front-caption h3 { font-size:clamp(20px,2.5vw,28px); }
+  #projects .project-front-caption p { font-size:clamp(12px,1.5vw,16px); }
+}
+/* A compact landscape hero avoids oversized stacked type on medium screens. */
+@media (min-width:761px) and (max-width:1200px) {
+  #home.pastel-hero { padding:0; height:auto; min-height:0; aspect-ratio:1672/941; }
+  #home .pastel-artwork { top:0; left:0; width:100%; height:auto; transform:none; aspect-ratio:1672/941; }
+  #home .cinema-nav { inset:20px 4% auto; height:44px; }
+  #home .cinema-logo { width:17vw; height:6vw; left:0; top:0; }
+  #home .cinema-menu { display:none; }
+  #home .cinema-nav nav { display:flex; flex-direction:row; position:absolute; left:25%; right:0; top:0; width:auto; transform:none; justify-content:center; gap:2.3vw; padding:0; border:0; border-radius:0; background:none; backdrop-filter:none; box-shadow:none; }
+  #home .cinema-nav nav a { width:auto; min-height:36px; padding:4px 0; font-size:clamp(10px,1.25vw,15px); }
+  #home .cinema-copy { position:absolute; top:26%; left:4.5%; right:auto; width:29%; max-width:none; margin:0!important; padding:0; text-align:left; }
+  #home .cinema-copy h1 { font-size:4.75vw; line-height:.96; }
+  #home .cinema-eyebrow { justify-content:flex-start; font-size:1.25vw; margin-bottom:1.2vw; }
+  #home .cinema-description { font-size:1.35vw; line-height:1.45; margin:1.6vw 0 1.3vw; }
+  #home .cinema-actions { justify-content:flex-start; gap:.8vw; flex-wrap:wrap; }
+  #home .gold-action, #home .hero-github { min-height:34px; height:34px; padding:0 9px; font-size:clamp(10px,1.2vw,14px); gap:6px; }
+  #home .hero-github img { width:19px; height:19px; }
+  #home .cinema-scroll { position:absolute; left:50%!important; bottom:5%!important; width:auto; margin:0; transform:translateX(-50%); }
+}
+@media (min-width:901px) and (max-width:1200px) {
+  #about .dash-left h2 { font-size:clamp(34px,3.8vw,46px); }
+  #about .dash-description { font-size:clamp(12px,1.15vw,14px); }
+  #about .badge-scroll-rig { width:240px; }
+  #about .dash-tech-icon { width:34px; height:34px; }
+  #about .dash-tech-icon img { width:24px; height:24px; }
+  #experience .career-body { grid-template-columns:34% minmax(0,1fr); gap:2%; }
+  #experience .career-list { padding:16px; }
+  #experience .career-list .career-row-button { grid-template-columns:44px minmax(0,1fr) auto; gap:12px; }
+  #experience .career-list .career-company { font-size:clamp(20px,2.25vw,27px); }
+}
+
+/* A light glass menu that follows the hero's warm highlights. */
+@media (max-width:760px) {
+  #home .cinema-menu {
+    position:relative;
+    width:44px; min-width:44px; height:44px; min-height:44px;
+    padding:0; border-radius:15px;
+    border:1px solid rgba(184,137,60,.6);
+    background:linear-gradient(145deg,rgba(255,250,240,.76),rgba(255,225,210,.32));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 16px rgba(90,55,40,.12);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    color:transparent; font-size:0!important;
+    transition:background .3s ease,box-shadow .3s ease,transform .3s ease;
+  }
+  #home .cinema-menu::before, #home .cinema-menu::after {
+    content:""; position:absolute; left:12px; width:18px; height:1.5px;
+    background:#33251e; border-radius:2px;
+    transition:top .3s ease,transform .3s ease;
+  }
+  #home .cinema-menu::before { top:17px; }
+  #home .cinema-menu::after { top:24px; }
+  #home .cinema-menu[aria-expanded=true]::before { top:20.5px; transform:rotate(45deg); }
+  #home .cinema-menu[aria-expanded=true]::after { top:20.5px; transform:rotate(-45deg); }
+  #home .cinema-menu:focus:not(:focus-visible) { outline:none; }
+  #home .cinema-menu:focus-visible { outline:2px solid #805e2c; outline-offset:4px; }
+  #home .cinema-menu:active { transform:scale(.96); }
+  #home .cinema-nav nav {
+    left:auto; right:0; top:58px; width:min(260px,calc(100vw - 32px));
+    padding:10px; border-radius:18px;
+    border:1px solid rgba(184,137,60,.45);
+    background:linear-gradient(145deg,rgba(255,245,237,.9),rgba(248,222,219,.78));
+    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+    box-shadow:0 16px 40px rgba(68,39,32,.16),inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  #home .cinema-nav nav a { justify-content:center; transition:background .2s ease; }
+  #home .cinema-nav nav a:hover, #home .cinema-nav nav a:focus-visible { background:rgba(255,255,255,.45); }
+}
+
+/* One crossfade keeps interrupted theme transitions free of overlapping masks. */
+#home .pastel-artwork > img,
+#home .hero-night-scene > img {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  object-fit:fill; pointer-events:none;
+}
+#home .hero-original-scene { z-index:0; }
+#home .hero-night-scene {
+  position:absolute; inset:0; z-index:1; opacity:0; pointer-events:none;
+  transition:opacity .45s ease;
+}
+#home.is-night .hero-night-scene { opacity:1; }
+#home .hero-original-portrait {
+  mask:url('/assets/hero-portrait-preserve.svg') center / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-night-scene { transition:none; }
+}
+
+/* Hero palette switch: the layout stays fixed while the background changes. */
+#home .hero-theme-toggle {
+  position:absolute; top:50%; right:0; z-index:12; translate:0 -50%;
+  width:58px; height:32px; padding:3px;
+  border:1px solid rgba(255,184,94,.48); border-radius:999px;
+  background:rgba(255,244,232,.54);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 18px rgba(55,35,32,.12);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  transition:background .35s ease,border-color .35s ease;
+}
+#home .hero-theme-toggle-track { display:block; position:relative; width:100%; height:100%; padding:0; }
+#home .hero-theme-toggle-thumb {
+  display:grid; place-items:center; width:24px; height:24px; padding:0; border-radius:50%;
+  background:rgba(255,250,241,.94); color:#6e4c27; font-size:14px; line-height:1;
+  box-shadow:0 2px 9px rgba(54,33,28,.2); transform:translateX(0);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s ease,color .35s ease;
+}
+#home.is-night { color:#f8f5ef; background:#07101f; }
+#home.is-night .hero-theme-toggle { background:rgba(7,16,31,.62); border-color:rgba(255,184,94,.48); }
+#home.is-night .hero-theme-toggle-thumb { transform:translateX(26px); background:#17253b; color:#ffd39a; }
+#home.is-night .cinema-nav nav,
+#home.is-night .cinema-copy,
+#home.is-night .cinema-description,
+#home.is-night .cinema-scroll { color:#f8f5ef; }
+#home.is-night .cinema-eyebrow::after { background:linear-gradient(90deg,#f8f5ef,transparent); }
+#home.is-night .pastel-signature { filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.25)); }
+#home.is-night .hero-github img { filter:brightness(0) invert(1); }
+#home.is-night .gold-action, #home.is-night .hero-github { color:#f8f5ef!important; }
+#home.is-night .hero-scroll-mouse { border-color:#f8f5ef; }
+#home.is-night .hero-scroll-mouse i { background:#f8f5ef; }
+#home.is-night .cinema-nav nav [aria-current] { color:inherit; }
+@media (max-width:760px) {
+  #home.is-night .cinema-nav nav { background:rgba(15,24,39,.94); }
+}
+
+@media (min-width:761px) {
+  #home .cinema-nav nav { top:50%; translate:0 -50%; }
+}
+#home .cinema-nav nav a[aria-current] { color:#000; text-shadow:none; }
+#home .cinema-nav nav a[aria-current]::after { background:currentColor; box-shadow:none; }
+@media (max-width:760px) {
+  #home .cinema-nav { grid-template-columns:minmax(0,1fr) 54px 44px; column-gap:12px; }
+  #home .cinema-menu { grid-column:3; grid-row:1; justify-self:end; }
+  #home .hero-theme-toggle { position:relative; grid-column:2; grid-row:1; top:auto; right:auto; translate:none; align-self:center; width:54px; height:32px; }
+  #home.is-night .hero-theme-toggle-thumb { transform:translateX(22px); }
+}

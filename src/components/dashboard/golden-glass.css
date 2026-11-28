@@ -1,0 +1,29 @@
+/* Static, understated reference glass. Border overlays do not alter geometry. */
+.interactive-badge-scene :is(.dash-pill,.dash-socials>.dash-glass,.dash-location,.dash-tech,.dash-music,.dash-tech-icon,.toolbox-icon,.dash-map-header button){position:relative}
+.interactive-badge-scene :is(.dash-glass,.badge-card,.toolbox-icon,.dash-tech-icon){
+ border-color:transparent;background:rgba(151,119,139,.38);
+ box-shadow:0 2px 8px rgba(70,48,68,.08),inset 0 1px 0 rgba(255,244,249,.16);
+}
+.interactive-badge-scene :is(.dash-glass,.badge-card,.toolbox-icon,.dash-tech-icon)::before,
+.interactive-badge-scene .dash-map-header button[aria-selected=true]::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ padding:1.25px;background:linear-gradient(120deg,#d9bd78,#f1e4b4 40%,#b99a53 72%,#e2cc91);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+}
+.interactive-badge-scene :is(.dash-glass,.badge-card,.toolbox-icon,.dash-tech-icon)::after{content:none}
+.interactive-badge-scene .badge-card{box-shadow:var(--badge-shadow-x,8px) 12px 24px -18px #402c5040;background:rgba(151,119,139,.38)}
+.interactive-badge-scene :is(.badge-details,.badge-details h2,.badge-card-role,.badge-availability,.badge-id){color:#161216}
+.interactive-badge-scene .dash-map-header button{border:1px solid transparent;background:transparent;color:#000}
+.interactive-badge-scene .dash-map-header button[aria-selected=true]{border-color:transparent;background:transparent;color:#000}
+.interactive-badge-scene .dash-map-header button[aria-selected=true]::before{padding:1px}
+.interactive-badge-scene .badge-details{background:rgba(255,245,251,.06)}
+/* Preserve the hero controls' fill, dimensions and arrow behavior, removing only rims. */
+.pastel-hero .gold-action::before,.pastel-hero .gold-action::after{content:none}
+.pastel-hero .gold-action{border-color:transparent}
+.pastel-hero .gold-action:is(:hover,:focus-visible){box-shadow:0 0 13px rgba(237,185,83,.26),0 0 28px rgba(247,216,160,.12),inset 0 1px 0 rgba(255,245,218,.4)}
+/* All second-section text, including hover/focus and mobile details. */
+.interactive-badge-scene,
+.interactive-badge-scene :is(div,span,p,h1,h2,h3,h4,h5,h6,a,button,time,strong,small,li,label){
+ color:#000!important;
+ text-shadow:none!important;
+}

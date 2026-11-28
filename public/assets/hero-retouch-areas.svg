@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506">
+  <defs>
+    <filter id="feather" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <mask id="retouch" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="506">
+      <rect width="900" height="506" fill="black"/>
+      <g fill="white" filter="url(#feather)">
+        <!-- The ribbon, including its translucent panels and original edge glow. -->
+        <path d="M105 360 C350 370 650 320 803 219 C753 214 658 224 590 244 L590 155 C687 128 818 115 845 146 C869 175 839 280 790 309 C641 407 357 475 136 441 Z"/>
+        <!-- Hologram, shoulders and the lower hoodie fading into clouds. -->
+        <path d="M255 376 C256 319 286 288 313 275 C280 240 276 195 288 148 C302 91 361 54 428 54 C480 54 524 79 543 115 L540 282 L605 337 L636 458 C535 484 352 482 270 444 Z"/>
+      </g>
+      <!-- Keep the original portrait pixels: hair, face, ear and neck. -->
+      <path fill="black" filter="url(#feather)" d="M410 157 C410 132 428 105 456 93 C489 76 534 78 563 91 C589 97 602 119 601 140 L591 166 L590 193 L606 206 L604 215 L593 219 L589 240 C586 260 569 270 541 271 L529 293 L477 268 L435 246 L440 227 L422 216 L415 192 Z"/>
+    </mask>
+  </defs>
+  <rect width="900" height="506" fill="white" mask="url(#retouch)"/>
+</svg>
